@@ -1,0 +1,25 @@
+{
+  "name": "헌신의 대가 · 군 전역 자금 & 복무 계산기",
+  "short_name": "헌신의 대가",
+  "description": "육군·해군·공군·해병대 복무율, 진급 타임라인 및 장병내일준비적금 전역 자금 계산기",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#E6E6DE",
+  "theme_color": "#28331E",
+  "icons": [
+    {
+      "src": "assets/army_logo.png",
+      "sizes": "355x400",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/marines_logo.png",
+      "sizes": "554x554",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
