@@ -377,7 +377,7 @@
           </div>
           <div class="topbar-title">
             <h1>${svc.name} · 헌신의 대가</h1>
-            <p>${svc.motto} · <span class="tnum">${C.formatDotDate(enlistment)} ~ ${C.formatDotDate(discharge)}</span></p>
+            <p><span class="topbar-motto">${svc.motto}</span><span class="topbar-dates tnum">${C.formatDotDate(enlistment)} ~ ${C.formatDotDate(discharge)}</span></p>
           </div>
         </div>
         <div class="branch-switcher" role="tablist" aria-label="군종 선택">
@@ -554,7 +554,7 @@
               <div class="asset-eyebrow">PROJECTED DISCHARGE ASSET</div>
               <div class="asset-big tnum">${C.formatWon(finalAsset)}</div>
               <div class="asset-note">
-                사용 가능 봉급과 적금 원금·일할 단리 이자·정부 매칭지원금(원금 100%) 합산
+                실수령·적금 원금·이자·매칭지원금 합산
               </div>
               <span class="tax-badge tnum">비과세 혜택 적용 · 절세 약 ${C.formatWon(taxSavings)}</span>
             </div>
@@ -789,7 +789,6 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">휴가 보유 · 잔여 현황 (${svc.short})</h2>
-              <div class="card-sub">연가·외박·위로·포상 보유량을 직접 설정 · 평일 계획만 실근무일에서 차감</div>
             </div>
             <span class="card-sub tnum">총 사용 계획 <strong>${totalUsedLeave}일</strong></span>
           </div>
@@ -803,7 +802,7 @@
               <div class="quota-count tnum">${remAnnualTotal}일 <small>/ ${annualMax}일</small></div>
               <div class="stepper-row">
                 <button type="button" class="stepper-btn" data-bonus-kind="annual" data-delta="-1" aria-label="연가 감소">−</button>
-                <span class="stepper-val tnum">보유 ${annualMax}일</span>
+                <span class="stepper-val tnum">${annualMax}일</span>
                 <button type="button" class="stepper-btn" data-bonus-kind="annual" data-delta="1" aria-label="연가 증가">+</button>
               </div>
             </div>
@@ -816,7 +815,7 @@
               <div class="quota-count tnum">${remOvernight}일 <small>/ ${overnightMax}일</small></div>
               <div class="stepper-row">
                 <button type="button" class="stepper-btn" data-bonus-kind="overnight" data-delta="-1" aria-label="외박 감소">−</button>
-                <span class="stepper-val tnum">보유 ${overnightMax}일</span>
+                <span class="stepper-val tnum">${overnightMax}일</span>
                 <button type="button" class="stepper-btn" data-bonus-kind="overnight" data-delta="1" aria-label="외박 증가">+</button>
               </div>
             </div>
@@ -829,7 +828,7 @@
               <div class="quota-count tnum">${remConsolation}일 <small>/ ${consoleMax}일</small></div>
               <div class="stepper-row">
                 <button type="button" class="stepper-btn" data-bonus-kind="consolation" data-delta="-1" aria-label="위로휴가 감소">−</button>
-                <span class="stepper-val tnum">보유 ${consoleMax}일</span>
+                <span class="stepper-val tnum">${consoleMax}일</span>
                 <button type="button" class="stepper-btn" data-bonus-kind="consolation" data-delta="1" aria-label="위로휴가 증가">+</button>
               </div>
             </div>
@@ -842,7 +841,7 @@
               <div class="quota-count tnum">${remReward}일 <small>/ ${rewardMax}일</small></div>
               <div class="stepper-row">
                 <button type="button" class="stepper-btn" data-bonus-kind="reward" data-delta="-1" aria-label="포상휴가 감소">−</button>
-                <span class="stepper-val tnum">보유 ${rewardMax}일</span>
+                <span class="stepper-val tnum">${rewardMax}일</span>
                 <button type="button" class="stepper-btn" data-bonus-kind="reward" data-delta="1" aria-label="포상휴가 증가">+</button>
               </div>
             </div>
@@ -855,7 +854,6 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">터치 휴가 계획 달력</h2>
-              <div class="card-sub">종류를 고른 뒤 날짜를 터치하면 바로 적용·해제됩니다</div>
             </div>
             <button type="button" class="btn-outline" id="btnClearLeave">${ICONS.reset} 계획 초기화</button>
           </div>

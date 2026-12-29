@@ -134,6 +134,8 @@ html, body {
   font-family: var(--font-sans);
   color: var(--ink-900);
   background: var(--ambient-a);
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -563,12 +565,26 @@ h1, h2, h3, strong,
   text-overflow: ellipsis;
 }
 
+.topbar-dates::before {
+  content: " · ";
+}
+
 @media (max-width: 520px) {
   .topbar-title p {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
     white-space: normal;
     line-height: 1.35;
     font-size: 11.5px;
     word-break: keep-all;
+  }
+  .topbar-dates {
+    white-space: nowrap;
+  }
+  .topbar-dates::before {
+    content: none;
   }
 }
 
@@ -853,6 +869,10 @@ body[data-branch="marines"] .hero-watermark {
   opacity: 0.1;
 }
 
+body[data-branch="airforce"] .hero-watermark {
+  height: 70px;
+}
+
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -908,13 +928,22 @@ body[data-branch="marines"] .hero-watermark {
 }
 
 .hero-profile-name {
+  min-width: 0;
   max-width: 180px;
   color: #FFFFFF;
   font-size: clamp(2rem, 4.5vw, 2.65rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.04;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .hero-profile-name {
+    font-size: clamp(1.15rem, 5vw, 1.65rem);
+  }
 }
 
 .hero-dday {
@@ -1255,6 +1284,15 @@ body[data-branch="marines"] .hero-watermark {
 .kpi-sub {
   font-size: 11.5px;
   color: var(--ink-400);
+}
+
+@media (max-width: 640px) {
+  .kpi-value {
+    overflow: hidden;
+    font-size: clamp(13px, 4vw, 16px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* ---------------- Rank Progression Timeline (Goondori iconic!) ---------------- */
